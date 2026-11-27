@@ -1,0 +1,55 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "page",
+  "shape": "Experience trail",
+  "theme": "vellum",
+  "axes": "light/blackletter/cool",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "owner photograph",
+  "photos": [],
+  "entry": "portrait",
+  "fingerprint": "portrait-daybook-trail",
+  "sections": [
+   "Split",
+   "Rows",
+   "Split",
+   "Trail",
+   "Grid",
+   "Rows",
+   "Form"
+  ],
+  "signature": "gilt-framed portrait",
+  "waived": [],
+  "prompt": "vintage restyle with sparkle and portrait",
+  "date": "2026-11-27"
+ },
+ {
+  "shape": "Experience trail",
+  "theme": "console",
+  "axes": "light/grotesk-sans/chromatic-amber",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "none",
+  "photos": [],
+  "entry": "results register",
+  "fingerprint": "trail-register-panels",
+  "sections": [
+   "Split",
+   "Split",
+   "Trail",
+   "Grid",
+   "Rows",
+   "Form"
+  ],
+  "signature": "results register",
+  "waived": [],
+  "prompt": "software engineer portfolio",
+  "date": "2026-11-27",
+  "mode": "build"
+ }
+]
