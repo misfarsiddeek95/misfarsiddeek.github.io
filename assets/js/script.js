@@ -74,6 +74,42 @@
     });
   }
 
+  /* ---------- Figures count up the first time they are seen ---------- */
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const COUNT_MS = 1600;
+    const counting = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+        counting.unobserve(target);
+        const shown = target.firstElementChild;
+        const end = Number(target.dataset.end);
+        let start;
+        const step = (now) => {
+          start ??= now;
+          const progress = Math.min((now - start) / COUNT_MS, 1);
+          // fast at first, settling on the last number
+          shown.textContent = Math.round(end * (1 - (1 - progress) ** 3)) + target.dataset.suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+
+    document.querySelectorAll('.stat').forEach((stat) => {
+      const [, end, suffix] = stat.textContent.trim().match(/^(\d+)(.*)$/) ?? [];
+      if (!end) return;
+      // screen readers get the real figure; only the visible copy counts
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      shown.textContent = `0${suffix}`;
+      const real = document.createElement('span');
+      real.className = 'visually-hidden';
+      real.textContent = end + suffix;
+      stat.replaceChildren(shown, real);
+      Object.assign(stat.dataset, { end, suffix });
+      counting.observe(stat);
+    });
+  }
+
   /* ---------- The closing signature writes itself when it comes into view ---------- */
   const signature = document.querySelector('.signature');
   if (signature && 'IntersectionObserver' in window && !reducedMotion.matches) {

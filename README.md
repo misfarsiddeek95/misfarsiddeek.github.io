@@ -13,6 +13,7 @@ A single-page site: HTML, Tailwind CSS, vanilla JavaScript and one PHP endpoint.
 | `assets/css/tailwind.input.css` | Source for `tailwind.css` |
 | `assets/js/script.js` | Phone menu, smooth scrolling, project filters, form submission, heading stars |
 | `assets/img/misfar-siddeek-pencil.webp` | Pencil-sketch portrait used on the page |
+| `assets/img/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and home-screen icons |
 | `assets/img/misfar-siddeek-ink.webp` | Earlier ink-and-wash version, not used |
 | `assets/img/misfar-siddeek-sketch.jpg` | Earlier pencil sketch, not used |
 | `assets/img/misfar-siddeek.jpg` | The same crop as a photo, not used by the page |

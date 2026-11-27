@@ -27,8 +27,9 @@ A single-page personal portfolio for **Misfar Siddeek**. Visitors are recruiters
 | `assets/css/styles.css` | Colour and font tokens, vintage details, animation |
 | `assets/css/tailwind.input.css` | Tailwind source |
 | `assets/css/tailwind.css` | **Generated. Never edit by hand.** |
-| `assets/js/script.js` | Project filters, card and star animation, menu, scrolling, form |
+| `assets/js/script.js` | Project filters, card and star animation, count-up figures (`.stat`, whole number plus optional suffix), menu, scrolling, form |
 | `assets/img/misfar-siddeek-pencil.webp` | Portrait on the page (860 × 1273, transparent): drawn stroke by stroke from the photo, locally |
+| `assets/img/favicon.svg` | Favicon: a `</>` code mark. `favicon-32.png` and `apple-touch-icon.png` are rendered from it; redo them if it changes |
 | `assets/img/misfar-siddeek-ink.webp` | Earlier ink-and-wash version (unused, rejected) |
 | `assets/img/misfar-siddeek-sketch.jpg` | Earlier pencil sketch (unused) |
 | `assets/img/misfar-siddeek.jpg` | Same half-length crop as a photo (unused) |
@@ -61,7 +62,7 @@ Before calling a change done, check widths 320, 375, 408, 768, 1000 and 1440 px:
 
 ## Design system
 
-- Based on Hallmark's "Vellum" theme: parchment page, umber ink, ultramarine accent. The banner is **light toned kraft paper** (`--color-banner*`) with dark ink text, ink buttons and an ink focus ring. The footer is deep slate teal (`--color-field`) with gilt.
+- Based on Hallmark's "Vellum" theme: parchment page, umber ink, ultramarine accent (links, hover and focus only; **primary buttons are ink**, as is the pressed filter tab). The banner is **light toned kraft paper** (`--color-banner*`) with dark ink text, ink buttons and an ink focus ring. The footer is deep slate teal (`--color-field`) with gilt.
 - Script font: Pinyon Script (`--font-script`), for the owner's name only.
 - Fonts: Grenze Gotisch (`h1`, `h2`, figures; never below 30px, and do not start a heading with a capital I), Hanken Grotesk (everything else).
 - All colours are tokens in `:root` in `styles.css`. Do not put literal colours in markup or rules. The footer colour is `--color-field` plus `--color-line-field`.
