@@ -27,7 +27,7 @@ A single-page personal portfolio for **Misfar Siddeek**. Visitors are recruiters
 | `assets/css/styles.css` | Colour and font tokens, vintage details, animation |
 | `assets/css/tailwind.input.css` | Tailwind source |
 | `assets/css/tailwind.css` | **Generated. Never edit by hand.** |
-| `assets/js/script.js` | Project filters, card and star animation, count-up figures (`.stat`, whole number plus optional suffix), menu, scrolling, form |
+| `assets/js/script.js` | Project filters, card, timeline and star animation, count-up figures (`.stat`, whole number plus optional suffix), menu, scrolling, form |
 | `assets/img/misfar-siddeek-pencil.webp` | Portrait on the page (860 × 1273, transparent): drawn stroke by stroke from the photo, locally |
 | `assets/img/favicon.svg` | Favicon: a `</>` code mark. `favicon-32.png` and `apple-touch-icon.png` are rendered from it; redo them if it changes |
 | `assets/img/misfar-siddeek-ink.webp` | Earlier ink-and-wash version (unused, rejected) |
@@ -62,11 +62,13 @@ Before calling a change done, check widths 320, 375, 408, 768, 1000 and 1440 px:
 
 ## Design system
 
-- Based on Hallmark's "Vellum" theme: parchment page, umber ink, ultramarine accent (links, hover and focus only; **primary buttons are ink**, as is the pressed filter tab). The banner is **light toned kraft paper** (`--color-banner*`) with dark ink text, ink buttons and an ink focus ring. The footer is deep slate teal (`--color-field`) with gilt.
+- Based on Hallmark's "Vellum" theme: parchment page, umber ink, burnt-sienna accent (links, hover, focus, dates and category labels; **no blue anywhere**, the owner rejected it; **primary buttons are ink**, as is the pressed filter tab). The banner is **light toned kraft paper** (`--color-banner*`) with dark ink text, ink buttons and an ink focus ring. The footer is deep walnut (`--color-field`) with gilt.
 - Script font: Pinyon Script (`--font-script`), for the owner's name only.
 - Fonts: Grenze Gotisch (`h1`, `h2`, figures; never below 30px, and do not start a heading with a capital I), Hanken Grotesk (everything else).
 - All colours are tokens in `:root` in `styles.css`. Do not put literal colours in markup or rules. The footer colour is `--color-field` plus `--color-line-field`.
 - Corners 2px, printer's double rules, no drop shadows.
+- Experience and education share the `.trail` timeline (one rail, a diamond per entry, entries rise in one by one). Below 64rem the rail is left of the whole entry; above it, it sits between the company and role columns.
+- Neighbouring sections on the same plain background (services and experience, results and skills) halve their facing padding so the gap equals one section space.
 - No all-capitals labels, no eyebrow labels above headings, no emoji icons.
 - Phones and tablets (below 64rem): banner is one centred column, portrait first, menu behind a button. Keep "Send a message" visible on the first screen, and the logo and Menu button on one line at 320px.
 
@@ -83,7 +85,7 @@ Copy one `<li class="project">` block inside `#project-list` in `index.html` and
   <h3 class="text-xl">Project name</h3>
   <p class="mt-1 text-sm text-muted">Stack, client or type</p>
   <p class="mt-3 text-ink-2">One or two sentences on what it does.</p>
-  <p class="mt-auto pt-4 text-sm text-cool">Personal works</p>
+  <p class="mt-auto pt-4 text-sm text-accent">Personal works</p>
 </li>
 ```
 

@@ -59,19 +59,24 @@
   });
   renderProjects();
 
-  /* ---------- Project cards rise in as they arrive ---------- */
+  /* ---------- Cards and timeline entries rise in as they arrive ---------- */
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const rise = new IntersectionObserver((entries) => {
-      entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
-        entry.target.style.setProperty('--i', index);
-        entry.target.classList.replace('rise-wait', 'rise-in');
-        rise.unobserve(entry.target);
+    const riseIn = (elements, options) => {
+      const rise = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+          entry.target.style.setProperty('--i', index);
+          entry.target.classList.replace('rise-wait', 'rise-in');
+          rise.unobserve(entry.target);
+        });
+      }, options);
+      elements.forEach((element) => {
+        element.classList.add('rise-wait'); // added here, so content stays visible without script
+        rise.observe(element);
       });
-    });
-    projects.forEach((project) => {
-      project.classList.add('rise-wait'); // added here, so cards stay visible without script
-      rise.observe(project);
-    });
+    };
+    riseIn(projects);
+    // the timeline waits until an entry is well on screen, so they load one at a time
+    riseIn(document.querySelectorAll('.trail > *'), { rootMargin: '0px 0px -12% 0px' });
   }
 
   /* ---------- Figures count up the first time they are seen ---------- */
